@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>祝福页面</title>
+<link rel="stylesheet" href="static/css/style.css">
+<audio id="birthdayMusic" preload="metadata" style="display: none;">
+  您的浏览器不支持音频播放，请更换浏览器！
+</audio>
+</head>
+<body>
+<div class="music-control-panel">
+  <label>背景音乐：</label>
+  <select id="musicSelect">
+    <option value="music/birthday1.mp3">爱情讯息</option>
+    <option value="music/birthday2.mp3">蓬莱幻想</option>
+    <option value="music/birthday3.mp3">不可思议</option>
+  </select>
+  <div class="volume-group">
+    <label>音量：</label>
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8">
+    <span id="volumeValue">80%</span>
+  </div>
+  <div class="btn-group">
+    <button id="playBtn" class="secondary">播放</button>
+    <button id="pauseBtn" class="secondary">暂停</button>
+    <button id="replayBtn" class="secondary">重新播放</button>
+  </div>
+</div>
+
+<div class="card">
+  <h1 id="greetMessage"></h1>
+  <p id="subMessage"></p>
+  <a href="index.html">摸摸爱徒的头，并再来一次</a>
+</div>
+
+<script src="static/js/confetti.js"></script>
+<script src="static/js/music-player.js"></script>
+<script>
+// 解析URL参数获取名字
+function getUrlParam(name) {
+  const params = new URLSearchParams(window.location.search);
+  return params.get(name) || '';
+}
+
+// 渲染祝福文案
+window.addEventListener('DOMContentLoaded', () => {
+  const name = decodeURIComponent(getUrlParam('name')).trim();
+  const greetMessage = document.getElementById('greetMessage');
+  const subMessage = document.getElementById('subMessage');
+
+  if (name === '谭滋涛') {
+    greetMessage.textContent = `生日快乐我最喜欢的师傅！！！最喜欢你啦!`;
+  } else if (name) {
+    greetMessage.textContent = `虽然这是送给师傅的网页，但是也祝你天天开心！`;
+    subMessage.textContent = `愿${name}今天充满欢笑，未来每天都开心！`;
+  } else {
+    greetMessage.textContent = `祝你天天开心！`;
+    subMessage.textContent = `愿你今天充满欢笑，未来每天都开心！`;
+  }
+
+  // 自动触发彩纸雨
+  launchConfetti();
+});
+</script>
+</body>
+</html>

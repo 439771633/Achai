@@ -1,0 +1,105 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffd1dc 0%, #c2e7ff 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 2.2em;
+}
+
+label {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+input[type="text"] {
+  padding: 8px 12px;
+  font-size: 1em;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-right: 8px;
+}
+
+button {
+  padding: 10px 14px;
+  font-size: 1em;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+button#confettiBtn {
+  margin-top: 12px;
+}
+
+button.secondary {
+  background: #6c6c6c;
+  color: white;
+}
+
+/* 彩纸样式优化 */
+div[style*="fixed"][style*="top: -20px"] {
+  pointer-events: none; /* 避免遮挡点击 */
+  z-index: 9999; /* 确保在最上层 */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 轻微阴影增加立体感 */
+}
+
+/* 左上角音乐控制区样式 */
+.music-control-panel {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.music-control-panel select,
+.music-control-panel input {
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 0.9em;
+}
+
+.music-control-panel .volume-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-control-panel .btn-group {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.music-control-panel .btn-group button {
+  padding: 6px 10px;
+  font-size: 0.85em;
+}
+
+.music-control-panel #volumeValue {
+  font-size: 0.85em;
+  color: #666;
+}

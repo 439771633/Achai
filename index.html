@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>生日快乐</title>
+<link rel="stylesheet" href="static/css/style.css">
+<audio id="birthdayMusic" preload="metadata" style="display: none;">
+  您的浏览器不支持音频播放，请更换浏览器！
+</audio>
+</head>
+<body>
+<div class="music-control-panel">
+  <label>背景音乐：</label>
+  <select id="musicSelect">
+    <option value="music/birthday1.mp3">爱情讯息</option>
+    <option value="music/birthday2.mp3">蓬莱幻想</option>
+    <option value="music/birthday3.mp3">不可思议</option>
+  </select>
+  <div class="volume-group">
+    <label>音量：</label>
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8">
+    <span id="volumeValue">80%</span>
+  </div>
+  <div class="btn-group">
+    <button id="playBtn" class="secondary">播放</button>
+    <button id="pauseBtn" class="secondary">暂停</button>
+    <button id="replayBtn" class="secondary">重新播放</button>
+  </div>
+</div>
+
+<div class="card">
+  <h1>生日快乐！</h1>
+  <form id="nameForm">
+    <label for="name">输入名字：</label>
+    <input type="text" id="name" name="name" placeholder="师傅的名字是什么呀" required>
+    <button type="submit">送出祝福</button>
+  </form>
+  <button id="confettiBtn" class="secondary">来点彩纸雨</button>
+</div>
+
+<script src="static/js/confetti.js"></script>
+<script src="static/js/music-player.js"></script>
+<script>
+// 表单提交处理（纯前端跳转）
+document.getElementById('nameForm').addEventListener('submit', function(e) {
+  e.preventDefault(); // 阻止默认表单提交
+  const name = document.getElementById('name').value.trim();
+  // 跳转到祝福页面并传递名字参数
+  window.location.href = `greet.html?name=${encodeURIComponent(name)}`;
+});
+</script>
+</body>
+</html>
